@@ -1,0 +1,3 @@
+<FilesMatch "^(secrets|google_secret|mail_config|midtrans|database)\.php$">
+    Require all denied
+</FilesMatch>

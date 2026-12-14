@@ -1,0 +1,608 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap');
+
+/* =========================================
+   AMP STORE - GAME CATALOG & DETAIL STYLESHEET
+   ========================================= */
+
+:root {
+    --amp-navy-950: #071021;
+    --amp-navy-900: #0b1830;
+    --amp-navy-800: #112447;
+    --amp-navy-700: #193463;
+    --amp-navy-600: #244785;
+    --amp-gold-500: #f59e0b;
+    --amp-gold-400: #fbbf24;
+    --amp-gold-300: #fcd34d;
+    --amp-surface: #1F4386;
+    --amp-card: #ffffff;
+    --amp-text: #0f1f3d;
+    --amp-muted: #5b6e8c;
+    --amp-border: #dce5f2;
+    --amp-radius: 14px;
+    --amp-shadow: 0 8px 24px rgba(11, 24, 48, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Chakra Petch", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--amp-text);
+    background-color: var(--amp-surface);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   NAVBAR & MOBILE RIGHT DRAWER
+   ========================================= */
+.navbar-amp {
+    background: linear-gradient(135deg, var(--amp-navy-950), var(--amp-navy-800));
+    min-height: 74px;
+    padding: 8px 0;
+    border-bottom: 2px solid rgba(251, 191, 36, 0.35);
+    box-shadow: 0 4px 18px rgba(7, 16, 33, 0.28);
+    z-index: 1030;
+}
+
+.navbar-amp .container-fluid {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-right: 0;
+}
+
+.logo-amp {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.logo-amp:hover {
+    transform: scale(1.06);
+}
+
+#namanav {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin: 0 0 0 10px;
+    line-height: 1;
+    white-space: nowrap;
+    background: linear-gradient(90deg, #ffffff 0%, var(--amp-gold-300) 65%, var(--amp-gold-500) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-username {
+    color: var(--amp-gold-300);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    white-space: nowrap;
+}
+
+.navbar-amp .navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-amp .nav-link {
+    color: #e6eefc;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-amp .nav-link:hover,
+.navbar-amp .nav-link:focus {
+    color: var(--amp-gold-400);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.navbar-amp .nav-item form {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+.navbar-amp .navbar-toggler {
+    margin-left: auto;
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    border-radius: 10px;
+    padding: 6px 10px;
+    background: rgba(251, 191, 36, 0.1);
+    position: relative;
+    z-index: 1060;
+}
+
+.navbar-amp .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+}
+
+.navbar-amp .btn-primary {
+    background: linear-gradient(135deg, var(--amp-gold-400), var(--amp-gold-500));
+    color: var(--amp-navy-950);
+    border: none;
+    font-weight: 700;
+}
+
+.navbar-amp .btn-primary:hover {
+    background: linear-gradient(135deg, var(--amp-gold-300), var(--amp-gold-400));
+    color: var(--amp-navy-950);
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn-login,
+.btn-amp-gold {
+    background: linear-gradient(135deg, var(--amp-gold-400), var(--amp-gold-500));
+    color: var(--amp-navy-950);
+    padding: 9px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-login:hover,
+.btn-amp-gold:hover {
+    color: var(--amp-navy-950);
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+}
+
+.btn-logout {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #ffffff;
+    padding: 9px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-logout:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+}
+
+.btn-primary {
+    background-color: var(--amp-navy-800);
+    border-color: var(--amp-navy-800);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--amp-navy-700);
+    border-color: var(--amp-navy-700);
+    color: var(--amp-gold-300);
+}
+
+/* =========================================
+   GAME CATALOG & ITEM DETAIL CARDS
+   ========================================= */
+body > .container > h1,
+body > .container > h2,
+body > .container > h3,
+body > .container > h4,
+body > .container > h5,
+body > .container > h6,
+body > .container > .d-flex h1,
+body > .container > .d-flex h2,
+body > .container > .d-flex h3,
+body > .container > .d-flex h4,
+body > .container > .d-flex h5,
+body > .container > .d-flex h6 {
+    color: #ffffff;
+}
+
+body > .container > .text-muted,
+body > .container > .d-flex .text-muted,
+body > .container > .row > .col-12 > .text-muted {
+    color: #dbeafe !important;
+}
+
+body > .container > :not(.card) .btn-outline-secondary,
+body > .container > .btn-outline-secondary {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.65);
+    background-color: rgba(11, 24, 48, 0.45);
+}
+
+body > .container > :not(.card) .btn-outline-secondary:hover,
+body > .container > .btn-outline-secondary:hover {
+    color: var(--amp-navy-950);
+    background-color: var(--amp-gold-400);
+    border-color: var(--amp-gold-400);
+}
+
+.card {
+    border-color: var(--amp-border);
+}
+
+.card-header.bg-dark {
+    background: linear-gradient(135deg, var(--amp-navy-900), var(--amp-navy-700)) !important;
+    border-bottom: 2px solid var(--amp-gold-400);
+    color: #ffffff !important;
+}
+
+.stat-card {
+    border-radius: var(--amp-radius);
+    border-top: 3px solid var(--amp-navy-800) !important;
+}
+
+.card-stok {
+    border-radius: var(--amp-radius) !important;
+    border: 1px solid var(--amp-border) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-stok:hover {
+    transform: translateY(-4px);
+    border-color: var(--amp-gold-400) !important;
+    box-shadow: 0 12px 26px rgba(17, 36, 71, 0.14) !important;
+}
+
+.poster-stok {
+    height: 195px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.card-link-wrapper {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+.badge.bg-info {
+    background-color: var(--amp-navy-800) !important;
+    color: var(--amp-gold-300) !important;
+    font-weight: 600;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer-amp {
+    margin-top: auto;
+    background: linear-gradient(135deg, var(--amp-navy-950), var(--amp-navy-800));
+    color: #ffffff;
+    text-align: center;
+    padding: 32px 16px 26px;
+    border-top: 3px solid var(--amp-gold-400);
+}
+
+.footer-amp h5 {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    color: var(--amp-gold-300);
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.footer-amp p {
+    color: #cbd8ee;
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+}
+
+.copyright {
+    margin-bottom: 0 !important;
+    color: #8ea6cc !important;
+    font-size: 0.85rem !important;
+}
+
+/* =========================================
+   RESPONSIVE: RIGHT-SIDE MOBILE MENU DRAWER
+   ========================================= */
+@media (max-width: 991.98px) {
+    .navbar-amp .navbar-collapse {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 270px;
+        height: 100vh;
+        background: linear-gradient(160deg, var(--amp-navy-950), var(--amp-navy-800));
+        border-left: 2px solid rgba(251, 191, 36, 0.45);
+        padding: 84px 20px 24px;
+        z-index: 1050;
+        transform: translateX(100%);
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        display: block !important;
+        overflow-y: auto;
+        box-shadow: -8px 0 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .navbar-amp .navbar-collapse.show {
+        transform: translateX(0);
+    }
+
+    .navbar-amp .navbar-nav {
+        flex-direction: column;
+        align-items: flex-end;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .navbar-amp .nav-item {
+        width: 100%;
+        text-align: right;
+    }
+
+    .navbar-amp .nav-item form {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .navbar-amp .nav-item .nav-link,
+    .navbar-amp .nav-item .btn-login,
+    .navbar-amp .nav-item .btn-logout {
+        width: 100%;
+        max-width: 200px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .logo-amp {
+        width: 44px;
+        height: 44px;
+    }
+
+    #namanav {
+        font-size: 1.05rem;
+    }
+}
+
+/* ============================================================
+   NEON GLASS (inspirasi RapsPoint) — gaya tambahan AMP STORE
+   Warna brand navy & emas tetap; cyan hanya aksen glow/border.
+   Semua animasi memakai transform/opacity agar layout tidak bergeser.
+   ============================================================ */
+:root {
+    --amp-cyan: #00c0ff;
+    --amp-electric: #0047ff;
+    --amp-glass: rgba(4, 25, 59, 0.85);
+    --amp-glass-border: rgba(0, 192, 255, 0.22);
+    --amp-glow: 0 0 12px rgba(0, 192, 255, 0.45);
+    --amp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Atmosfer radial samar di belakang konten */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle 340px at 85% 8%, rgba(0, 192, 255, 0.14), transparent 65%),
+        radial-gradient(circle 420px at 8% 30%, rgba(0, 71, 255, 0.18), transparent 65%),
+        radial-gradient(circle 260px at 50% 95%, rgba(245, 158, 11, 0.08), transparent 65%);
+}
+
+/* Navbar kaca navy transparan; logo tetap file yang sama */
+.navbar-amp {
+    background: rgba(7, 22, 48, 0.82);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 192, 255, 0.18);
+}
+
+.logo-amp {
+    filter: drop-shadow(0 0 8px rgba(0, 192, 255, 0.35));
+}
+
+/* Kartu stok: glass navy sedikit transparan (tanpa blur demi performa grid) */
+.card-stok {
+    background: var(--amp-glass);
+    border: 1px solid var(--amp-glass-border) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    transition: transform 0.28s var(--amp-ease), box-shadow 0.28s var(--amp-ease), border-color 0.28s var(--amp-ease);
+}
+
+.card-stok:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 192, 255, 0.65) !important;
+    box-shadow: var(--amp-glow), 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+.poster-stok {
+    transition: transform 0.4s var(--amp-ease);
+}
+
+.card-stok:hover .poster-stok {
+    transform: scale(1.08);
+}
+
+.card-stok .card-title { color: #ffffff; }
+.card-stok .text-success { color: var(--amp-gold-400) !important; }
+.card-stok .text-muted { color: rgba(255, 255, 255, 0.6) !important; }
+
+/* Kartu statistik ikut kaca */
+.stat-card {
+    background: var(--amp-glass);
+    border: 1px solid var(--amp-glass-border);
+    color: #ffffff;
+}
+.stat-card .text-dark { color: #ffffff !important; }
+.stat-card .text-muted { color: rgba(255, 255, 255, 0.6) !important; }
+
+/* Tombol: glow saat hover, menyusut saat ditekan */
+.btn-primary {
+    transition: transform 0.15s var(--amp-ease), box-shadow 0.3s var(--amp-ease), background 0.3s var(--amp-ease), border-color 0.3s var(--amp-ease);
+}
+.btn-primary:hover { box-shadow: var(--amp-glow); }
+.btn-primary:active { transform: scale(0.98); }
+
+/* Animasi masuk kartu berjenjang (fill backwards agar hover tetap bekerja) */
+@keyframes amp-fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+.card-stok, .stat-card {
+    animation: amp-fade-up 0.5s var(--amp-ease) backwards;
+}
+.col:nth-child(2) .card-stok { animation-delay: 0.08s; }
+.col:nth-child(3) .card-stok { animation-delay: 0.16s; }
+.col:nth-child(4) .card-stok { animation-delay: 0.24s; }
+
+/* Hormati pengguna yang mengurangi gerakan; scanlines mati di layar kecil */
+@media (prefers-reduced-motion: reduce) {
+    body::after { display: none; }
+    .card-stok, .stat-card, .poster-stok {
+        animation: none !important;
+        transition: none !important;
+    }
+    .card-stok:hover, .card-stok:hover .poster-stok { transform: none; }
+}
+
+@media (max-width: 768px) {
+    body::after { display: none; }
+}
+
+/* ============================================================
+   Panel pembelian & kartu detail: kaca navy tanpa permukaan putih
+   (hanya halaman katalog/item yang memuat game.css ini)
+   ============================================================ */
+:root {
+    color-scheme: dark;
+}
+
+.card {
+    background: linear-gradient(160deg, rgba(0, 192, 255, 0.10), rgba(4, 25, 59, 0.90) 45%, rgba(0, 71, 255, 0.08)) !important;
+    border: 1px solid rgba(0, 192, 255, 0.22) !important;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.card .card-body,
+.card li,
+.card p,
+.card dd {
+    color: #ffffff;
+}
+
+.card dt {
+    color: rgba(125, 211, 252, 0.9);
+}
+
+.card h1, .card h2, .card h3, .card h4, .card h5, .card h6 {
+    color: #ffffff;
+}
+
+.card .text-dark { color: #ffffff !important; }
+.card .text-muted { color: rgba(255, 255, 255, 0.6) !important; }
+.card .text-success { color: var(--amp-gold-400) !important; }
+
+.card hr {
+    border-color: rgba(0, 192, 255, 0.2);
+    opacity: 1;
+}
+
+.card .form-label {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.card .form-control,
+.card .form-select {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(0, 192, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+
+.card .form-control:focus,
+.card .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: var(--amp-cyan, #00c0ff) !important;
+    box-shadow: 0 0 0 3px rgba(0, 192, 255, 0.18);
+    color: #ffffff !important;
+}
+
+.card .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.card select option {
+    background: #0b1830;
+    color: #ffffff;
+}
+
+.foto-utama-detail,
+.thumb-galeri {
+    border: 1px solid rgba(0, 192, 255, 0.35) !important;
+    background: rgba(4, 25, 59, 0.6);
+}
+
+/* Tombol Beli Sekarang: outline emas, hover terisi emas penuh seperti
+   Chat Admin terisi hijau saat hover. */
+.card .btn-outline-primary {
+    background-color: rgba(245, 158, 11, 0.08) !important;
+    border: 1px solid rgba(245, 158, 11, 0.85) !important;
+    color: #fcd34d !important;
+    font-weight: 700;
+}
+
+.card .btn-outline-primary:hover,
+.card .btn-outline-primary:focus {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+    border-color: #f59e0b !important;
+    color: #071021 !important;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+}
+
+.card .btn-outline-primary:active {
+    transform: scale(0.98);
+}

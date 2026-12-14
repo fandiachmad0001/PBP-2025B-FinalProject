@@ -1,0 +1,821 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap');
+
+/* =========================================
+   AMP STORE - USER & LANDING PAGE STYLESHEET
+   ========================================= */
+
+:root {
+    --amp-navy-950: #071021;
+    --amp-navy-900: #0b1830;
+    --amp-navy-800: #112447;
+    --amp-navy-700: #193463;
+    --amp-navy-600: #244785;
+    --amp-gold-500: #f59e0b;
+    --amp-gold-400: #fbbf24;
+    --amp-gold-300: #fcd34d;
+    --amp-surface: #1F4386;
+    --amp-card: #ffffff;
+    --amp-text: #0f1f3d;
+    --amp-muted: #5b6e8c;
+    --amp-border: #dce5f2;
+    --amp-radius: 14px;
+    --amp-shadow: 0 8px 24px rgba(11, 24, 48, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Chakra Petch", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--amp-text);
+    background-color: var(--amp-surface);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   NAVBAR & MOBILE RIGHT DRAWER
+   ========================================= */
+.navbar-amp {
+    background: linear-gradient(135deg, var(--amp-navy-950), var(--amp-navy-800));
+    min-height: 74px;
+    padding: 8px 0;
+    border-bottom: 2px solid rgba(251, 191, 36, 0.35);
+    box-shadow: 0 4px 18px rgba(7, 16, 33, 0.28);
+    z-index: 1030;
+}
+
+.navbar-amp .container-fluid {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-right: 0;
+}
+
+.logo-amp {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.logo-amp:hover {
+    transform: scale(1.06);
+}
+
+#namanav {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin: 0 0 0 10px;
+    line-height: 1;
+    white-space: nowrap;
+    background: linear-gradient(90deg, #ffffff 0%, var(--amp-gold-300) 65%, var(--amp-gold-500) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-username {
+    color: var(--amp-gold-300);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    white-space: nowrap;
+}
+
+.navbar-amp .navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-amp .nav-link {
+    color: #e6eefc;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-amp .nav-link:hover,
+.navbar-amp .nav-link:focus {
+    color: var(--amp-gold-400);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.navbar-amp .nav-item form {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+.navbar-amp .navbar-toggler {
+    margin-left: auto;
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    border-radius: 10px;
+    padding: 6px 10px;
+    background: rgba(251, 191, 36, 0.1);
+    position: relative;
+    z-index: 1060;
+}
+
+.navbar-amp .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+}
+
+.navbar-amp .btn-primary {
+    background: linear-gradient(135deg, var(--amp-gold-400), var(--amp-gold-500));
+    color: var(--amp-navy-950);
+    border: none;
+    font-weight: 700;
+}
+
+.navbar-amp .btn-primary:hover {
+    background: linear-gradient(135deg, var(--amp-gold-300), var(--amp-gold-400));
+    color: var(--amp-navy-950);
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn-login,
+.btn-amp-gold {
+    background: linear-gradient(135deg, var(--amp-gold-400), var(--amp-gold-500));
+    color: var(--amp-navy-950);
+    padding: 9px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-login:hover,
+.btn-amp-gold:hover {
+    color: var(--amp-navy-950);
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+}
+
+.btn-logout {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #ffffff;
+    padding: 9px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-logout:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+}
+
+.btn-primary {
+    background-color: var(--amp-navy-800);
+    border-color: var(--amp-navy-800);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--amp-navy-700);
+    border-color: var(--amp-navy-700);
+    color: var(--amp-gold-300);
+}
+
+/* =========================================
+   CAROUSEL HERO
+   ========================================= */
+#carouselAmp {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 18px 24px;
+    background: linear-gradient(180deg, var(--amp-navy-950) 0%, var(--amp-navy-800) 100%);
+    border-bottom: 3px solid var(--amp-gold-400);
+}
+
+#carouselAmp .carousel-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#carouselAmp .carousel-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    background: transparent;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+#carouselAmp .carousel-item {
+    aspect-ratio: 1600 / 615;
+    max-height: 480px;
+}
+
+#carouselAmp .carousel-item img {
+    width: 100%;
+    height: 100%;
+    max-height: 480px;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+}
+
+#carouselAmp .carousel-control-prev,
+#carouselAmp .carousel-control-next {
+    width: 6%;
+    opacity: 0.9;
+    z-index: 2;
+}
+
+#carouselAmp .carousel-control-prev-icon,
+#carouselAmp .carousel-control-next-icon {
+    background-color: rgba(7, 16, 33, 0.65);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    border-radius: 50%;
+    padding: 16px;
+    background-size: 55% 55%;
+}
+
+#carouselAmp .carousel-control-prev:hover,
+#carouselAmp .carousel-control-next:hover {
+    opacity: 1;
+}
+
+/* =========================================
+   LANDING & USER GAME SECTION CARDS
+   ========================================= */
+.game-section {
+    padding: 56px 24px 68px;
+    background-color: #1F4386;
+    content-visibility: auto;
+    contain-intrinsic-size: 520px;
+}
+
+.game-section-user {
+    background: linear-gradient(rgba(7, 16, 33, 0.45), rgba(17, 36, 71, 0.55));
+}
+
+.section-title {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    font-size: 1rem;
+    color: #e2e8f0;
+    margin-bottom: 0;
+}
+
+.game-container {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.game-link {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    text-decoration: none;
+    color: var(--amp-text);
+    padding: 16px;
+    background: var(--amp-card);
+    border: 1.5px solid var(--amp-border);
+    border-radius: var(--amp-radius);
+    box-shadow: var(--amp-shadow);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.game-link:hover {
+    transform: translateY(-6px);
+    border-color: var(--amp-gold-400);
+    box-shadow: 0 14px 30px rgba(17, 36, 71, 0.16);
+    color: var(--amp-text);
+}
+
+.game-card {
+    width: 100%;
+    text-align: center;
+}
+
+.kategorigambar {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.25s ease;
+}
+
+.game-link:hover .kategorigambar {
+    transform: scale(1.03);
+}
+
+.game-card h5 {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--amp-navy-900);
+    text-align: left;
+}
+
+.game-card p {
+    text-align: left;
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    color: var(--amp-muted);
+}
+
+/* =========================================
+   USER ACCOUNT & JUAL AKUN CARDS
+   ========================================= */
+body > .container > :not(.card) .btn-outline-secondary,
+body > .container > .btn-outline-secondary {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.65);
+    background-color: rgba(11, 24, 48, 0.45);
+}
+
+body > .container > :not(.card) .btn-outline-secondary:hover,
+body > .container > .btn-outline-secondary:hover {
+    color: var(--amp-navy-950);
+    background-color: var(--amp-gold-400);
+    border-color: var(--amp-gold-400);
+}
+
+.card {
+    border-color: var(--amp-border);
+}
+
+.card-header.bg-dark {
+    background: linear-gradient(135deg, var(--amp-navy-900), var(--amp-navy-700)) !important;
+    border-bottom: 2px solid var(--amp-gold-400);
+    color: #ffffff !important;
+}
+
+/* =========================================
+   AUTH PAGES (LOGIN & REGISTER)
+   ========================================= */
+body.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1F4386;
+    background-image: linear-gradient(rgba(7, 16, 33, 0.45), rgba(17, 36, 71, 0.55));
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 36px 30px;
+    border-top: 4px solid var(--amp-gold-400);
+    box-shadow: 0 20px 45px rgba(7, 16, 33, 0.45);
+}
+
+.auth-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 14px;
+}
+
+.auth-card h2 {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--amp-navy-900);
+    margin-bottom: 6px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--amp-muted);
+    margin-bottom: 24px;
+}
+
+.auth-card .form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--amp-navy-900);
+}
+
+.auth-card .form-control {
+    height: 46px;
+    border-radius: 10px;
+    border: 1.5px solid var(--amp-border);
+    padding: 10px 14px;
+}
+
+.auth-card .form-control:focus {
+    border-color: var(--amp-navy-700);
+    box-shadow: 0 0 0 3px rgba(25, 52, 99, 0.14);
+}
+
+.btn-auth {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--amp-navy-800), var(--amp-navy-700));
+    color: var(--amp-gold-300);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(17, 36, 71, 0.28);
+    color: #ffffff;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.9rem;
+    color: var(--amp-muted);
+}
+
+.auth-link a {
+    color: var(--amp-navy-700);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    color: var(--amp-gold-500);
+    text-decoration: underline;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--amp-muted);
+    text-decoration: none;
+}
+
+.back-home:hover {
+    color: var(--amp-navy-900);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer-amp {
+    margin-top: auto;
+    background: linear-gradient(135deg, var(--amp-navy-950), var(--amp-navy-800));
+    color: #ffffff;
+    text-align: center;
+    padding: 32px 16px 26px;
+    border-top: 3px solid var(--amp-gold-400);
+}
+
+.footer-amp h5 {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    color: var(--amp-gold-300);
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.footer-amp p {
+    color: #cbd8ee;
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+}
+
+.copyright {
+    margin-bottom: 0 !important;
+    color: #8ea6cc !important;
+    font-size: 0.85rem !important;
+}
+
+/* =========================================
+   RESPONSIVE: RIGHT-SIDE MOBILE MENU DRAWER
+   ========================================= */
+@media (max-width: 991.98px) {
+    .navbar-amp .navbar-collapse {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 270px;
+        height: 100vh;
+        background: linear-gradient(160deg, var(--amp-navy-950), var(--amp-navy-800));
+        border-left: 2px solid rgba(251, 191, 36, 0.45);
+        padding: 84px 20px 24px;
+        z-index: 1050;
+        transform: translateX(100%);
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        display: block !important;
+        overflow-y: auto;
+        box-shadow: -8px 0 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .navbar-amp .navbar-collapse.show {
+        transform: translateX(0);
+    }
+
+    .navbar-amp .navbar-nav {
+        flex-direction: column;
+        align-items: flex-end;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .navbar-amp .nav-item {
+        width: 100%;
+        text-align: right;
+    }
+
+    .navbar-amp .nav-item form {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .navbar-amp .nav-item .nav-link,
+    .navbar-amp .nav-item .btn-login,
+    .navbar-amp .nav-item .btn-logout {
+        width: 100%;
+        max-width: 200px;
+        text-align: center;
+    }
+
+    #carouselAmp {
+        padding: 12px;
+    }
+
+    #carouselAmp .carousel-item {
+        max-height: 320px;
+    }
+
+    #carouselAmp .carousel-item img {
+        height: 100%;
+        max-height: 320px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .logo-amp {
+        width: 44px;
+        height: 44px;
+    }
+
+    #namanav {
+        font-size: 1.05rem;
+    }
+
+    #carouselAmp .carousel-item {
+        max-height: 240px;
+    }
+
+    #carouselAmp .carousel-item img {
+        height: 100%;
+        max-height: 240px;
+    }
+
+    .game-section {
+        padding: 36px 14px 48px;
+    }
+
+    .section-title {
+        font-size: 1.55rem;
+    }
+
+    .game-link {
+        max-width: 320px;
+    }
+
+    .auth-card {
+        padding: 28px 20px;
+    }
+}
+
+/* ============================================================
+   NEON GLASS (inspirasi RapsPoint) — gaya tambahan AMP STORE
+   Warna brand navy & emas tetap; cyan hanya aksen glow/border.
+   Semua animasi memakai transform/opacity agar layout tidak bergeser.
+   ============================================================ */
+:root {
+    --amp-cyan: #00c0ff;
+    --amp-electric: #0047ff;
+    --amp-glass: rgba(4, 25, 59, 0.85);
+    --amp-glass-border: rgba(0, 192, 255, 0.22);
+    --amp-glow: 0 0 12px rgba(0, 192, 255, 0.45);
+    --amp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Atmosfer radial samar di belakang konten */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle 340px at 85% 8%, rgba(0, 192, 255, 0.14), transparent 65%),
+        radial-gradient(circle 420px at 8% 30%, rgba(0, 71, 255, 0.18), transparent 65%),
+        radial-gradient(circle 260px at 50% 95%, rgba(245, 158, 11, 0.08), transparent 65%);
+}
+
+/* Navbar kaca navy transparan; logo tetap file yang sama */
+.navbar-amp {
+    background: rgba(7, 22, 48, 0.82);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 192, 255, 0.18);
+}
+
+.logo-amp {
+    filter: drop-shadow(0 0 8px rgba(0, 192, 255, 0.35));
+}
+
+/* Overlay gradasi diperkuat di atas gambar background section */
+.game-section-user {
+    background-image: linear-gradient(rgba(4, 25, 59, 0.55), rgba(1, 29, 80, 0.72));
+}
+
+body.auth-page {
+    background-image: linear-gradient(rgba(4, 25, 59, 0.5), rgba(1, 29, 80, 0.72));
+}
+
+/* Kartu game: glass navy sedikit transparan */
+.game-link {
+    background: var(--amp-glass);
+    border: 1px solid var(--amp-glass-border);
+    color: #ffffff;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: transform 0.28s var(--amp-ease), box-shadow 0.28s var(--amp-ease), border-color 0.28s var(--amp-ease);
+}
+
+.game-link:hover {
+    border-color: rgba(0, 192, 255, 0.65);
+    box-shadow: var(--amp-glow), 0 12px 28px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+}
+
+.game-link:hover .kategorigambar {
+    transform: scale(1.06);
+}
+
+.game-card h5 {
+    color: #ffffff;
+}
+
+.game-card p {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Kartu login/register: glass navy, input gelap transparan */
+.auth-card {
+    background: var(--amp-glass);
+    border: 1px solid var(--amp-glass-border);
+    box-shadow: var(--amp-glow), 0 18px 40px rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+}
+
+.auth-card h2 { color: #ffffff; }
+.auth-card .form-label { color: rgba(255, 255, 255, 0.85); }
+.auth-card .text-muted { color: rgba(255, 255, 255, 0.6) !important; }
+.auth-card a { color: var(--amp-cyan); }
+
+.auth-card .form-control {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(0, 192, 255, 0.25);
+    color: #ffffff;
+}
+
+.auth-card .form-control:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--amp-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 192, 255, 0.18);
+    color: #ffffff;
+}
+
+.auth-card .form-control::placeholder { color: rgba(255, 255, 255, 0.45); }
+
+/* Tombol: glow saat hover, menyusut saat ditekan */
+.btn-primary, .btn-auth, .btn-amp-gold, .btn-login {
+    transition: transform 0.15s var(--amp-ease), box-shadow 0.3s var(--amp-ease), background 0.3s var(--amp-ease), border-color 0.3s var(--amp-ease);
+}
+
+.btn-primary:hover, .btn-auth:hover, .btn-amp-gold:hover, .btn-login:hover {
+    box-shadow: var(--amp-glow);
+}
+
+.btn-primary:active, .btn-auth:active, .btn-amp-gold:active, .btn-login:active {
+    transform: scale(0.98);
+}
+
+/* Animasi masuk kartu (fill backwards agar hover tetap bekerja setelah selesai) */
+@keyframes amp-fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+.game-link {
+    animation: amp-fade-up 0.5s var(--amp-ease) backwards;
+}
+.game-link:nth-child(2) { animation-delay: 0.08s; }
+.game-link:nth-child(3) { animation-delay: 0.16s; }
+.game-link:nth-child(4) { animation-delay: 0.24s; }
+
+.auth-card {
+    animation: amp-fade-up 0.5s var(--amp-ease) backwards;
+}
+
+/* Zoom perlahan pada gambar carousel yang aktif */
+@keyframes amp-kenburns {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+}
+
+#carouselAmp .carousel-item.active img {
+    animation: amp-kenburns 5s ease-in-out infinite alternate;
+}
+
+/* Hormati pengguna yang mengurangi gerakan; scanlines mati di layar kecil */
+@media (prefers-reduced-motion: reduce) {
+    body::after { display: none; }
+    .game-link, .auth-card, #carouselAmp .carousel-item.active img {
+        animation: none !important;
+        transition: none !important;
+    }
+    .game-link:hover, .kategorigambar { transform: none; }
+}
+
+@media (max-width: 768px) {
+    body::after { display: none; }
+}

@@ -1,0 +1,8 @@
+/bin/secrets.php
+/bin/mail_config.php
+/bin/midtrans.php
+/client_secret_*.json
+/vendor
+/node_modules
+*.sql
+*.zip

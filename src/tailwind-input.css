@@ -1,0 +1,538 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Keyframes didefinisikan manual di sini agar selalu ikut ter-generate
+   meskipun utility animate-* tidak ditulis di markup. */
+@keyframes amp-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes amp-bubble-rise {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -120px, 0); }
+}
+
+@keyframes amp-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+@keyframes amp-pulse-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@layer components {
+  /* Lautan global tanpa gambar: kedalaman + gelembung naik (body::before) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -120px 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 1;
+    background-color: #020818;
+    background-image:
+      radial-gradient(circle at 30px 90px, rgba(186, 230, 253, 0.35) 0 2px, transparent 3px),
+      radial-gradient(circle at 80px 40px, rgba(125, 211, 252, 0.28) 0 3px, transparent 4px),
+      radial-gradient(circle at 55px 110px, rgba(253, 224, 171, 0.20) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle 520px at 85% 8%, rgba(0, 192, 255, 0.13), transparent 65%),
+      linear-gradient(180deg, #0e3a5f 0%, #07294d 45%, #020818 100%);
+    background-size: 140px 120px, 200px 120px, 90px 120px, 100% 100%, 100% 100%;
+    background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
+    animation: amp-bubble-rise 14s linear infinite;
+  }
+
+  /* Garis sinar/gelombang dihilangkan: background hanya gradasi + gelembung (body::before) */
+  body::after {
+    display: none;
+  }
+
+  /* Section dekoratif transparan: biarkan lautan global terlihat menyatu */
+  .game-section,
+  .game-section-user,
+  body.auth-page,
+  #carouselAmp {
+    background-color: transparent;
+    background-image: none;
+    animation: none;
+  }
+
+  /* Admin lebih tenang: loop tetap berjalan, hanya diredupkan */
+  body.admin-page::before { opacity: 0.55; }
+  body.admin-page::after { opacity: 0.45; }
+
+  /* Edge lighting: border gradasi cyan->emas menyala pada tepi kartu transparan */
+  .game-link,
+  .auth-card,
+  .card-stok,
+  .stat-card {
+    border: 1px solid transparent !important;
+    background:
+      linear-gradient(160deg, rgba(0, 192, 255, 0.14), rgba(4, 25, 59, 0.82) 45%, rgba(0, 71, 255, 0.12)) padding-box,
+      linear-gradient(160deg, rgba(0, 192, 255, 0.55), rgba(0, 192, 255, 0.08) 40%, rgba(245, 158, 11, 0.40)) border-box !important;
+    box-shadow:
+      0 0 18px rgba(0, 192, 255, 0.16),
+      inset 0 0 18px rgba(0, 192, 255, 0.06),
+      0 8px 24px rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+  }
+
+  .game-link:hover,
+  .auth-card:hover,
+  .card-stok:hover,
+  .stat-card:hover {
+    background:
+      linear-gradient(160deg, rgba(0, 192, 255, 0.22), rgba(4, 25, 59, 0.80) 45%, rgba(0, 71, 255, 0.20)) padding-box,
+      linear-gradient(160deg, rgba(0, 192, 255, 0.85), rgba(0, 192, 255, 0.18) 40%, rgba(245, 158, 11, 0.70)) border-box !important;
+    box-shadow:
+      0 0 22px rgba(0, 192, 255, 0.45),
+      inset 0 0 18px rgba(0, 192, 255, 0.08),
+      0 12px 28px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  /* Blur hanya untuk kartu yang jumlahnya sedikit (beranda & auth) */
+  .game-link,
+  .auth-card {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  /* Zoom gambar carousel aktif ala utility animate-kenburns */
+  #carouselAmp .carousel-item.active img {
+    animation: amp-kenburns 5s ease-in-out infinite alternate;
+  }
+
+  /* --- Pemulihan tombol solid di semua halaman ---
+     Tombol sengaja TIDAK ikut transparan: warna solid kontras di atas
+     background kaca, selalu terlihat jelas. */
+  button {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #193463, #112447) !important;
+    border: 1px solid #f59e0b !important;
+    color: #fcd34d !important;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .btn-auth,
+  .btn-login,
+  .btn-amp-gold {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+    border: 1px solid #f59e0b !important;
+    color: #071021 !important;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .btn-auth:hover,
+  .btn-login:hover,
+  .btn-amp-gold:hover {
+    color: #071021 !important;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.55) !important;
+  }
+
+  /* Tombol auth sedikit transparan khusus halaman login/register */
+  body.auth-page .btn-auth {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.85), rgba(245, 158, 11, 0.85)) !important;
+    border: 1px solid rgba(245, 158, 11, 0.9) !important;
+    color: #071021 !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  body.auth-page .btn-auth:hover {
+    background: linear-gradient(135deg, rgba(252, 211, 77, 0.92), rgba(251, 191, 36, 0.92)) !important;
+    color: #071021 !important;
+  }
+
+  body.auth-page .btn-google {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    color: #1f2937 !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  body.auth-page .btn-google:hover {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-color: rgba(255, 255, 255, 0.75) !important;
+    color: #111827 !important;
+  }
+
+  .btn-success {
+    background: #198754 !important;
+    border: 1px solid #198754 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .btn-warning {
+    background: #ffc107 !important;
+    border: 1px solid #ffc107 !important;
+    color: #212529 !important;
+    font-weight: 700;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* Hover Simpan Perubahan di footer modal: terisi emas terang seperti hover Batal yang berubah */
+  .modal-footer .btn-warning:hover,
+  .modal-footer .btn-warning:focus-visible {
+    background: linear-gradient(135deg, #fcd34d, #fbbf24) !important;
+    border-color: #f59e0b !important;
+    color: #071021 !important;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+  }
+
+  .btn-danger {
+    background: #dc3545 !important;
+    border: 1px solid #dc3545 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .btn-stock {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+    border: 1px solid #f59e0b !important;
+    color: #071021 !important;
+    font-weight: 800;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .btn-stock:hover {
+    background: linear-gradient(135deg, #fcd34d, #fbbf24) !important;
+    color: #071021 !important;
+  }
+
+  .btn-tambah-stock {
+    background: #112447 !important;
+    border: 1.5px solid rgba(245, 158, 11, 0.75) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .btn-outline-secondary,
+  .btn-outline-primary {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(245, 158, 11, 0.6) !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* Hover tombol outline-secondary (mis. Change Password): terisi emas seperti tombol Beli */
+  .btn-outline-secondary:hover,
+  .btn-outline-secondary:focus-visible {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+    border-color: #f59e0b !important;
+    color: #071021 !important;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+  }
+
+  .btn-outline-secondary[aria-expanded="true"] {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+    border-color: #f59e0b !important;
+    color: #071021 !important;
+  }
+
+  /* Teks tombol outline-secondary setebal tombol Simpan Perubahan */
+  .btn-outline-secondary {
+    font-weight: 800;
+  }
+
+  /* Navbar: tombol selalu terlihat, termasuk toggler di mobile */
+  .navbar-amp .navbar-toggler {
+    border: 1.5px solid rgba(245, 158, 11, 0.85) !important;
+    background: rgba(245, 158, 11, 0.16) !important;
+    border-radius: 10px;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .navbar-amp .navbar-toggler-icon {
+    opacity: 1 !important;
+  }
+
+  /* Kontrol carousel: lingkaran jelas di atas aurora */
+  #carouselAmp .carousel-control-prev,
+  #carouselAmp .carousel-control-next {
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 5;
+  }
+
+  #carouselAmp .carousel-control-prev-icon,
+  #carouselAmp .carousel-control-next-icon {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: rgba(4, 25, 59, 0.65) !important;
+    border: 1px solid rgba(0, 192, 255, 0.55);
+    background-size: 45% 45%;
+    box-shadow: 0 0 12px rgba(0, 192, 255, 0.25);
+  }
+
+  /* Lapisan laut selalu di belakang semua konten (kartu, carousel, tombol) */
+  body::after {
+    z-index: -1 !important;
+  }
+
+  /* Teks kartu tetap terang saat hover: tidak mewarisi warna tautan Bootstrap yang gelap */
+  .card-stok {
+    --bs-card-color: #ffffff;
+    --bs-card-title-color: #ffffff;
+  }
+
+  .card-link-wrapper,
+  .card-link-wrapper:hover,
+  .card-link-wrapper:focus {
+    color: #ffffff !important;
+    text-decoration: none;
+  }
+
+  .card-stok:hover .card-title,
+  .card-stok:hover p {
+    color: #ffffff;
+  }
+
+  .card-stok:hover .text-muted {
+    color: rgba(255, 255, 255, 0.65) !important;
+  }
+
+  /* Tombol di dalam kartu stok selalu di atas dan mudah diklik */
+  .card-stok .btn {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Tombol Edit kartu admin: navy solid berteks emas (bukan hitam di atas kuning) */
+  .card-stok .btn-warning {
+    background: linear-gradient(135deg, #193463, #112447) !important;
+    border: 1px solid #f59e0b !important;
+    color: #fcd34d !important;
+  }
+
+  .card-stok .btn-warning:hover {
+    color: #fcd34d !important;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.5) !important;
+  }
+
+  /* Permukaan sisi user diseragamkan: kartu generik, input, tabel, alert gelap transparan */
+  .card:not(.card-stok):not(.stat-card) {
+    background: linear-gradient(160deg, rgba(0, 192, 255, 0.10), rgba(4, 25, 59, 0.90) 45%, rgba(0, 71, 255, 0.08)) !important;
+    border: 1px solid rgba(0, 192, 255, 0.22) !important;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .card:not(.card-stok):not(.stat-card) .card-body,
+  .card:not(.card-stok):not(.stat-card) li,
+  .card:not(.card-stok):not(.stat-card) p,
+  .card:not(.card-stok):not(.stat-card) dd {
+    color: #ffffff;
+  }
+
+  .card:not(.card-stok):not(.stat-card) dt {
+    color: rgba(125, 211, 252, 0.9);
+  }
+
+  .card:not(.card-stok):not(.stat-card) .text-dark {
+    color: #ffffff !important;
+  }
+
+  .card:not(.card-stok):not(.stat-card) .text-muted {
+    color: rgba(255, 255, 255, 0.62) !important;
+  }
+
+  .form-label {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .form-text {
+    color: rgba(255, 255, 255, 0.55) !important;
+  }
+
+  .form-control,
+  .form-select {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(0, 192, 255, 0.25) !important;
+    color: #ffffff !important;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: #00c0ff !important;
+    box-shadow: 0 0 0 3px rgba(0, 192, 255, 0.18);
+    color: #ffffff !important;
+  }
+
+  .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  select option {
+    background: #0b1830;
+    color: #ffffff;
+  }
+
+  .form-control::file-selector-button {
+    background: #193463;
+    border: 1px solid rgba(245, 158, 11, 0.6);
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 700;
+    margin-right: 10px;
+    padding: 4px 10px;
+  }
+
+  .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #e2e8f0;
+    --bs-table-border-color: rgba(0, 192, 255, 0.15);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+    --bs-table-striped-color: #e2e8f0;
+    color: #e2e8f0;
+  }
+
+  .table thead th {
+    background-color: rgba(0, 71, 255, 0.18) !important;
+    border-bottom: 2px solid rgba(0, 192, 255, 0.35);
+    color: #7dd3fc !important;
+  }
+
+  .table td,
+  .table th {
+    color: #e2e8f0 !important;
+  }
+
+  .table strong,
+  .table .fw-bold {
+    color: #ffffff !important;
+  }
+
+  .table .text-success {
+    color: var(--amp-gold-400, #fbbf24) !important;
+  }
+
+  .table .text-muted {
+    color: rgba(255, 255, 255, 0.62) !important;
+  }
+
+  .alert-success {
+    background: rgba(25, 135, 84, 0.22) !important;
+    border-color: #198754 !important;
+    color: #a7f3d0 !important;
+  }
+
+  .alert-warning {
+    background: rgba(255, 193, 7, 0.18) !important;
+    border-color: #ffc107 !important;
+    color: #fde68a !important;
+  }
+
+  .alert-danger {
+    background: rgba(220, 53, 69, 0.20) !important;
+    border-color: #dc3545 !important;
+    color: #fecaca !important;
+  }
+
+  .alert-info {
+    background: rgba(13, 202, 240, 0.15) !important;
+    border-color: #0dcaf0 !important;
+    color: #a5f3fc !important;
+  }
+
+  .badge.bg-light {
+    background: rgba(4, 25, 59, 0.85) !important;
+    border: 1px solid rgba(0, 192, 255, 0.25) !important;
+    color: #e2e8f0 !important;
+  }
+
+  /* Hormati reduced-motion: semua animasi Tailwind di atas dimatikan */
+  @media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after,
+    .game-section-user,
+    body.auth-page,
+    #carouselAmp,
+    #carouselAmp .carousel-item.active img {
+      animation: none !important;
+    }
+  }
+}
+
+/* Konflik Tailwind vs Bootstrap: utility .collapse milik Tailwind
+   (visibility: collapse) tidak boleh menyembunyikan komponen
+   Collapse Bootstrap (navbar & form password). Aturan tanpa layer
+   di bawah ini selalu menang atas layer utilities. */
+.collapse {
+  visibility: visible !important;
+}
+
+/* Loop gelembung tetap berjalan di semua ukuran layar (kecuali reduced-motion). */
+
+/* Lebar container dikunci sama seperti hasil generate Tailwind sebelumnya,
+   agar tampilan tidak berubah setelah utility container dimatikan. */
+@media (min-width: 640px) {
+  .container { max-width: 640px; }
+}
+@media (min-width: 768px) {
+  .container { max-width: 768px; }
+}
+@media (min-width: 1024px) {
+  .container { max-width: 1024px; }
+}
+@media (min-width: 1280px) {
+  .container { max-width: 1280px; }
+}
+@media (min-width: 1536px) {
+  .container { max-width: 1536px; }
+}
+
+/* Penyeragaman semua dropdown mengikuti gaya dropdown admin (Lihat Stok) */
+.dropdown-menu {
+  background: rgba(4, 25, 59, 0.95) !important;
+  border: 1px solid rgba(0, 192, 255, 0.25) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.dropdown-item {
+  color: #e2e8f0;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: rgba(0, 192, 255, 0.15) !important;
+  color: #ffffff;
+}
+
+.dropdown-item.active {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+  color: #071021 !important;
+  font-weight: 700;
+}
+

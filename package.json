@@ -1,0 +1,9 @@
+{
+  "name": "updateui-tailwind",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tailwind build lokal untuk uji tampilan updateui (tanpa preflight agar Bootstrap tidak terganggu)",
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}

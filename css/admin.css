@@ -1,0 +1,877 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap');
+
+/* =========================================
+   AMP STORE - ADMIN STYLESHEET
+   ========================================= */
+
+:root {
+    --amp-navy-950: #071021;
+    --amp-navy-900: #0b1830;
+    --amp-navy-800: #112447;
+    --amp-navy-700: #193463;
+    --amp-navy-600: #244785;
+    --amp-gold-500: #f59e0b;
+    --amp-gold-400: #fbbf24;
+    --amp-gold-300: #fcd34d;
+    --amp-surface: #1F4386;
+    --amp-card: #ffffff;
+    --amp-text: #0f1f3d;
+    --amp-muted: #5b6e8c;
+    --amp-border: #dce5f2;
+    --amp-radius: 14px;
+    --amp-shadow: 0 8px 24px rgba(11, 24, 48, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Chakra Petch", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--amp-text);
+    background-color: var(--amp-surface);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   NAVBAR & MOBILE RIGHT DRAWER
+   ========================================= */
+.navbar-amp {
+    background: linear-gradient(135deg, var(--amp-navy-950), var(--amp-navy-800));
+    min-height: 74px;
+    padding: 8px 0;
+    border-bottom: 2px solid rgba(251, 191, 36, 0.35);
+    box-shadow: 0 4px 18px rgba(7, 16, 33, 0.28);
+    z-index: 1030;
+}
+
+.navbar-amp .container-fluid {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-right: 0;
+}
+
+.logo-amp {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.logo-amp:hover {
+    transform: scale(1.06);
+}
+
+#namanav {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin: 0 0 0 10px;
+    line-height: 1;
+    white-space: nowrap;
+    background: linear-gradient(90deg, #ffffff 0%, var(--amp-gold-300) 65%, var(--amp-gold-500) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.navbar-amp .navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-amp .nav-link {
+    color: #e6eefc;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-amp .nav-link:hover,
+.navbar-amp .nav-link:focus {
+    color: var(--amp-gold-400);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.navbar-amp .nav-item form {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+.navbar-amp .navbar-toggler {
+    margin-left: auto;
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    border-radius: 10px;
+    padding: 6px 10px;
+    background: rgba(251, 191, 36, 0.1);
+    position: relative;
+    z-index: 1060;
+}
+
+.navbar-amp .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+}
+
+.navbar-amp .btn-primary {
+    background: linear-gradient(135deg, var(--amp-gold-400), var(--amp-gold-500));
+    color: var(--amp-navy-950);
+    border: none;
+    font-weight: 700;
+}
+
+.navbar-amp .btn-primary:hover {
+    background: linear-gradient(135deg, var(--amp-gold-300), var(--amp-gold-400));
+    color: var(--amp-navy-950);
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn-login,
+.btn-amp-gold {
+    background: linear-gradient(135deg, var(--amp-gold-400), var(--amp-gold-500));
+    color: var(--amp-navy-950);
+    padding: 9px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-login:hover,
+.btn-amp-gold:hover {
+    color: var(--amp-navy-950);
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+}
+
+.btn-logout {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #ffffff;
+    padding: 9px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-logout:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+}
+
+.btn-primary {
+    background-color: var(--amp-navy-800);
+    border-color: var(--amp-navy-800);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--amp-navy-700);
+    border-color: var(--amp-navy-700);
+    color: var(--amp-gold-300);
+}
+
+.btn-stock {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 18px;
+    background: linear-gradient(135deg, var(--amp-gold-400), var(--amp-gold-500));
+    color: var(--amp-navy-950);
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+}
+
+.btn-stock:hover {
+    background: var(--amp-navy-900);
+    color: var(--amp-gold-300);
+    transform: translateY(-2px);
+}
+
+.btn-tambah-stock {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 9px 18px;
+    background: var(--amp-navy-800);
+    color: #ffffff;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.btn-tambah-stock:hover {
+    background: var(--amp-navy-700);
+    color: var(--amp-gold-300);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   ADMIN DASHBOARD GAME CARDS
+   ========================================= */
+.game-section {
+    padding: 56px 24px 68px;
+    background-color: #1F4386;
+    content-visibility: auto;
+    contain-intrinsic-size: 520px;
+}
+
+.section-title {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    font-size: 1rem;
+    color: #e2e8f0;
+    margin-bottom: 0;
+}
+
+.game-container {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.game-link {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    text-decoration: none;
+    color: var(--amp-text);
+    padding: 16px;
+    background: var(--amp-card);
+    border: 1.5px solid var(--amp-border);
+    border-radius: var(--amp-radius);
+    box-shadow: var(--amp-shadow);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.game-link:hover {
+    transform: translateY(-6px);
+    border-color: var(--amp-gold-400);
+    box-shadow: 0 14px 30px rgba(17, 36, 71, 0.16);
+    color: var(--amp-text);
+}
+
+.game-card {
+    width: 100%;
+    text-align: center;
+}
+
+.kategorigambar {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.25s ease;
+}
+
+.game-link:hover .kategorigambar {
+    transform: scale(1.03);
+}
+
+.game-card h5 {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--amp-navy-900);
+    text-align: left;
+}
+
+.game-card p {
+    text-align: left;
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    color: var(--amp-muted);
+}
+
+/* =========================================
+   ADMIN STOK, FORM & TABLE CARDS
+   ========================================= */
+body > .container > h1,
+body > .container > h2,
+body > .container > h3,
+body > .container > h4,
+body > .container > h5,
+body > .container > h6,
+body > .container > .d-flex h1,
+body > .container > .d-flex h2,
+body > .container > .d-flex h3,
+body > .container > .d-flex h4,
+body > .container > .d-flex h5,
+body > .container > .d-flex h6 {
+    color: #ffffff;
+}
+
+body > .container > .text-muted,
+body > .container > .d-flex .text-muted,
+body > .container > .row > .col-12 > .text-muted {
+    color: #dbeafe !important;
+}
+
+body > .container > :not(.card) .btn-outline-secondary,
+body > .container > .btn-outline-secondary {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.65);
+    background-color: rgba(11, 24, 48, 0.45);
+}
+
+body > .container > :not(.card) .btn-outline-secondary:hover,
+body > .container > .btn-outline-secondary:hover {
+    color: var(--amp-navy-950);
+    background-color: var(--amp-gold-400);
+    border-color: var(--amp-gold-400);
+}
+
+.card {
+    border-color: var(--amp-border);
+}
+
+.card-header.bg-dark {
+    background: linear-gradient(135deg, var(--amp-navy-900), var(--amp-navy-700)) !important;
+    border-bottom: 2px solid var(--amp-gold-400);
+    color: #ffffff !important;
+}
+
+.stat-card {
+    border-radius: var(--amp-radius);
+    border-top: 3px solid var(--amp-navy-800) !important;
+}
+
+.card-stok {
+    border-radius: var(--amp-radius) !important;
+    border: 1px solid var(--amp-border) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-stok:hover {
+    transform: translateY(-4px);
+    border-color: var(--amp-gold-400) !important;
+    box-shadow: 0 12px 26px rgba(17, 36, 71, 0.14) !important;
+}
+
+.poster-stok {
+    height: 195px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.card-link-wrapper {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+.badge.bg-info {
+    background-color: var(--amp-navy-800) !important;
+    color: var(--amp-gold-300) !important;
+    font-weight: 600;
+}
+
+.table thead.table-light th {
+    background-color: #eaf0fa;
+    color: var(--amp-navy-900);
+    font-weight: 700;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer-amp {
+    margin-top: auto;
+    background: linear-gradient(135deg, var(--amp-navy-950), var(--amp-navy-800));
+    color: #ffffff;
+    text-align: center;
+    padding: 32px 16px 26px;
+    border-top: 3px solid var(--amp-gold-400);
+}
+
+.footer-amp h5 {
+    font-family: "Orbitron", "Chakra Petch", sans-serif;
+    color: var(--amp-gold-300);
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.footer-amp p {
+    color: #cbd8ee;
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+}
+
+.copyright {
+    margin-bottom: 0 !important;
+    color: #8ea6cc !important;
+    font-size: 0.85rem !important;
+}
+
+/* =========================================
+   RESPONSIVE: RIGHT-SIDE MOBILE MENU DRAWER
+   ========================================= */
+@media (max-width: 991.98px) {
+    .navbar-amp .navbar-collapse {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 270px;
+        height: 100vh;
+        background: linear-gradient(160deg, var(--amp-navy-950), var(--amp-navy-800));
+        border-left: 2px solid rgba(251, 191, 36, 0.45);
+        padding: 84px 20px 24px;
+        z-index: 1050;
+        transform: translateX(100%);
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        display: block !important;
+        overflow-y: auto;
+        box-shadow: -8px 0 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .navbar-amp .navbar-collapse.show {
+        transform: translateX(0);
+    }
+
+    .navbar-amp .navbar-nav {
+        flex-direction: column;
+        align-items: flex-end;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .navbar-amp .nav-item {
+        width: 100%;
+        text-align: right;
+    }
+
+    .navbar-amp .nav-item form {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .navbar-amp .nav-item .nav-link,
+    .navbar-amp .nav-item .btn-login,
+    .navbar-amp .nav-item .btn-logout {
+        width: 100%;
+        max-width: 200px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .logo-amp {
+        width: 44px;
+        height: 44px;
+    }
+
+    #namanav {
+        font-size: 1.05rem;
+    }
+
+    .game-section {
+        padding: 36px 14px 48px;
+    }
+
+    .section-title {
+        font-size: 1.55rem;
+    }
+
+    .game-link {
+        max-width: 320px;
+    }
+}
+
+/* ============================================================
+   NEON GLASS (inspirasi RapsPoint) — versi tenang untuk admin
+   Warna brand navy & emas tetap; cyan hanya aksen glow/border.
+   Tabel & formulir tetap terang agar mudah dibaca.
+   ============================================================ */
+:root {
+    --amp-cyan: #00c0ff;
+    --amp-electric: #0047ff;
+    --amp-glass: rgba(4, 25, 59, 0.88);
+    --amp-glass-border: rgba(0, 192, 255, 0.22);
+    --amp-glow: 0 0 12px rgba(0, 192, 255, 0.45);
+    --amp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Atmosfer radial samar di belakang konten */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle 340px at 85% 8%, rgba(0, 192, 255, 0.10), transparent 65%),
+        radial-gradient(circle 420px at 8% 30%, rgba(0, 71, 255, 0.13), transparent 65%),
+        radial-gradient(circle 260px at 50% 95%, rgba(245, 158, 11, 0.06), transparent 65%);
+}
+
+/* Navbar kaca navy transparan; logo tetap file yang sama */
+.navbar-amp {
+    background: rgba(7, 22, 48, 0.82);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 192, 255, 0.18);
+}
+
+.logo-amp {
+    filter: drop-shadow(0 0 8px rgba(0, 192, 255, 0.35));
+}
+
+/* Kartu dashboard pilih game: glass navy */
+.game-link {
+    background: var(--amp-glass);
+    border: 1px solid var(--amp-glass-border);
+    color: #ffffff;
+    transition: transform 0.28s var(--amp-ease), box-shadow 0.28s var(--amp-ease), border-color 0.28s var(--amp-ease);
+}
+
+.game-link:hover {
+    border-color: rgba(0, 192, 255, 0.65);
+    box-shadow: var(--amp-glow), 0 12px 28px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+}
+
+.game-link:hover .kategorigambar { transform: scale(1.06); }
+.game-card h5 { color: #ffffff; }
+.game-card p { color: rgba(255, 255, 255, 0.65); }
+
+/* Kartu statistik & stok: glass navy, teks terang terbaca */
+.stat-card, .card-stok {
+    background: var(--amp-glass);
+    border: 1px solid var(--amp-glass-border) !important;
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    transition: transform 0.28s var(--amp-ease), box-shadow 0.28s var(--amp-ease), border-color 0.28s var(--amp-ease);
+}
+
+.card-stok:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 192, 255, 0.65) !important;
+    box-shadow: var(--amp-glow), 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+.poster-stok { transition: transform 0.4s var(--amp-ease); }
+.card-stok:hover .poster-stok { transform: scale(1.05); }
+
+.card-stok .card-title { color: #ffffff; }
+.card-stok .text-success { color: var(--amp-gold-400) !important; }
+.stat-card .text-dark { color: #ffffff !important; }
+.stat-card .text-muted, .card-stok .text-muted { color: rgba(255, 255, 255, 0.6) !important; }
+
+/* Tombol: menyusut halus saat ditekan */
+.btn-primary, .btn-success, .btn-warning, .btn-danger {
+    transition: transform 0.15s var(--amp-ease), box-shadow 0.3s var(--amp-ease);
+}
+.btn-primary:active, .btn-success:active, .btn-warning:active, .btn-danger:active {
+    transform: scale(0.98);
+}
+
+/* Animasi masuk kartu (fill backwards agar hover tetap bekerja) */
+@keyframes amp-fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+.stat-card, .card-stok, .game-link {
+    animation: amp-fade-up 0.5s var(--amp-ease) backwards;
+}
+
+/* Hormati pengguna yang mengurangi gerakan; scanlines mati di layar kecil */
+@media (prefers-reduced-motion: reduce) {
+    body::after { display: none; }
+    .stat-card, .card-stok, .game-link, .poster-stok {
+        animation: none !important;
+        transition: none !important;
+    }
+    .card-stok:hover, .game-link:hover, .card-stok:hover .poster-stok, .game-link:hover .kategorigambar { transform: none; }
+}
+
+@media (max-width: 768px) {
+    body::after { display: none; }
+}
+
+/* ============================================================
+   Penyeragaman admin gelap: tidak ada permukaan putih tersisa.
+   Kartu stok/statistik tetap memakai edge-lighting dari
+   assets/tailwind.css; blok ini menyasar panel generik admin.
+   ============================================================ */
+body.admin-page .card:not(.card-stok):not(.stat-card) {
+    background: linear-gradient(160deg, rgba(0, 192, 255, 0.10), rgba(4, 25, 59, 0.90) 45%, rgba(0, 71, 255, 0.08)) !important;
+    border: 1px solid rgba(0, 192, 255, 0.22) !important;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+body.admin-page .card .card-body,
+body.admin-page .card li,
+body.admin-page .card p,
+body.admin-page .card dd {
+    color: #ffffff;
+}
+
+body.admin-page .card dt {
+    color: rgba(125, 211, 252, 0.9);
+}
+
+body.admin-page .card h1,
+body.admin-page .card h2,
+body.admin-page .card h3,
+body.admin-page .card h4,
+body.admin-page .card h5,
+body.admin-page .card h6 {
+    color: #ffffff;
+}
+
+body.admin-page .card .text-dark { color: #ffffff !important; }
+body.admin-page .card .text-muted { color: rgba(255, 255, 255, 0.62) !important; }
+
+body.admin-page .form-label {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+body.admin-page .form-control,
+body.admin-page .form-select {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(0, 192, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+
+body.admin-page .form-control:focus,
+body.admin-page .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: #00c0ff !important;
+    box-shadow: 0 0 0 3px rgba(0, 192, 255, 0.18);
+    color: #ffffff !important;
+}
+
+body.admin-page .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+body.admin-page select option {
+    background: #0b1830;
+    color: #ffffff;
+}
+
+body.admin-page .form-control::file-selector-button {
+    background: #193463;
+    border: 1px solid rgba(245, 158, 11, 0.6);
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 700;
+    margin-right: 10px;
+    padding: 4px 10px;
+}
+
+/* Tabel admin: latar transparan di atas kartu kaca, header navy cyan */
+body.admin-page .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #e2e8f0;
+    --bs-table-border-color: rgba(0, 192, 255, 0.15);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+    --bs-table-striped-color: #e2e8f0;
+    color: #e2e8f0;
+}
+
+body.admin-page .table thead.table-light th {
+    background-color: rgba(0, 71, 255, 0.18) !important;
+    color: #7dd3fc !important;
+    border-bottom: 2px solid rgba(0, 192, 255, 0.35);
+}
+
+/* Dropdown navbar: navy kaca, item aktif emas */
+body.admin-page .dropdown-menu {
+    background: rgba(4, 25, 59, 0.95);
+    border: 1px solid rgba(0, 192, 255, 0.25);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+body.admin-page .dropdown-item {
+    color: #e2e8f0;
+}
+
+body.admin-page .dropdown-item:hover,
+body.admin-page .dropdown-item:focus {
+    background: rgba(0, 192, 255, 0.15);
+    color: #ffffff;
+}
+
+body.admin-page .dropdown-item.active {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #071021;
+    font-weight: 700;
+}
+
+/* Modal edit: navy kaca, input gelap, tombol tutup terang */
+body.admin-page .modal-content {
+    background: linear-gradient(160deg, rgba(0, 192, 255, 0.10), rgba(4, 25, 59, 0.80) 50%, rgba(0, 71, 255, 0.10));
+    border: 1px solid rgba(0, 192, 255, 0.35);
+    color: #ffffff;
+    box-shadow: 0 0 24px rgba(0, 192, 255, 0.25);
+}
+
+body.admin-page .modal-header {
+    border-bottom: 1px solid rgba(0, 192, 255, 0.18);
+}
+
+body.admin-page .modal-footer {
+    border-top: 1px solid rgba(0, 192, 255, 0.18);
+}
+
+body.admin-page .modal-title {
+    color: #ffffff;
+    font-weight: 800 !important;
+    text-shadow: 0 0 12px rgba(0, 192, 255, 0.65), 0 0 3px rgba(0, 192, 255, 0.9), 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+body.admin-page .modal-content .form-label {
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(0, 192, 255, 0.55), 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+body.admin-page .modal-content .form-control {
+    color: #ffffff !important;
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(0, 192, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+body.admin-page .modal-content .form-control::placeholder {
+    font-weight: 400;
+    text-shadow: none;
+}
+
+body.admin-page .btn-close { filter: invert(1); opacity: 0.85; }
+
+/* Alert: versi gelap transparan, arti warna tetap terbaca */
+body.admin-page .alert-success {
+    background: rgba(25, 135, 84, 0.22) !important;
+    border-color: #198754 !important;
+    color: #a7f3d0 !important;
+}
+
+body.admin-page .alert-warning {
+    background: rgba(255, 193, 7, 0.18) !important;
+    border-color: #ffc107 !important;
+    color: #fde68a !important;
+}
+
+body.admin-page .alert-danger {
+    background: rgba(220, 53, 69, 0.20) !important;
+    border-color: #dc3545 !important;
+    color: #fecaca !important;
+}
+
+body.admin-page .alert-info {
+    background: rgba(13, 202, 240, 0.15) !important;
+    border-color: #0dcaf0 !important;
+    color: #a5f3fc !important;
+}
+
+/* Badge rentang harga yang tadinya terang */
+body.admin-page .badge.bg-light {
+    background: rgba(4, 25, 59, 0.85) !important;
+    border: 1px solid rgba(0, 192, 255, 0.25) !important;
+    color: #e2e8f0 !important;
+}
+
+/* Teks isi tabel admin terang: judul/label tidak lagi hitam di atas navy */
+body.admin-page .table td,
+body.admin-page .table th {
+    color: #e2e8f0 !important;
+}
+
+body.admin-page .table strong,
+body.admin-page .table .fw-bold {
+    color: #ffffff !important;
+}
+
+body.admin-page .table .text-success {
+    color: var(--amp-gold-400) !important;
+}
+
+body.admin-page .table .text-dark {
+    color: #ffffff !important;
+}
+
+/* Badge status kuning: teks navy gelap agar terbaca */
+body.admin-page .badge.bg-warning {
+    color: #071021 !important;
+    font-weight: 700;
+}
+
+/* Tombol aksi tabel: Edit navy/emas seperti Edit kartu, Hapus merah solid */
+body.admin-page .table .btn-warning {
+    background: linear-gradient(135deg, #193463, #112447) !important;
+    border: 1px solid #f59e0b !important;
+    color: #fcd34d !important;
+    font-weight: 700;
+}
+
+body.admin-page .table .btn-danger {
+    background: #dc3545 !important;
+    border: 1px solid #dc3545 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
