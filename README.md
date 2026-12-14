@@ -96,11 +96,11 @@ Pelanggan memilih akun → stok diklaim (status: pending)
 
 ### Langkah-langkah
 
-1. **Salin/clone project ke folder web server**, misalnya ke `C:\xampp\htdocs\updateui`:
+1. **Salin/clone project ke folder web server**, misalnya ke `C:\xampp\htdocs\amp-store`:
 
    ```powershell
    cd C:\xampp\htdocs
-   git clone <URL-REPOSITORY-GITHUB-KELOMPOK> updateui
+   git clone <URL-REPOSITORY-GITHUB-KELOMPOK> amp-store
    ```
 
    Nama folder bebas — `BASE_URL` terdeteksi otomatis di `bin/database.php` berdasarkan `DOCUMENT_ROOT`, jadi tidak perlu mengubah path di file PHP.
@@ -110,7 +110,7 @@ Pelanggan memilih akun → stok diklaim (status: pending)
 3. **Install dependency PHP** (Midtrans, Google API Client, PHPMailer):
 
    ```powershell
-   cd C:\xampp\htdocs\updateui
+   cd C:\xampp\htdocs\amp-store
    composer install
    ```
 
@@ -268,23 +268,23 @@ Pelanggan memilih akun → stok diklaim (status: pending)
    ```
 
    Isi sesuai akun masing-masing:
-   - **Google OAuth** (`bin/google-config.php`): buat project di [Google Cloud Console](https://console.cloud.google.com/apis/credentials), lalu daftarkan redirect URI `http://localhost/<nama-folder-project>/google-callback.php`.
+   - **Google OAuth** (`bin/google-config.php`): buat project di [Google Cloud Console](https://console.cloud.google.com/apis/credentials), lalu daftarkan redirect URI `http://localhost/amp-store/google-callback.php`.
    - **Midtrans** (`bin/midtrans.php`): salin Server Key & Signature Key dari dashboard Midtrans (sandbox untuk testing; di kode status produksi masih `false`/sandbox).
    - **Gmail SMTP** (`bin/email.php`, `bin/mail_config.php`): gunakan *App Password* Gmail, bukan password akun biasa.
-   - Daftarkan URL notifikasi/webhook Midtrans ke `http(s)://<host>/<nama-folder-project>/bin/notifikasi_midtrans.php`. Webhook tidak bisa menjangkau `localhost`, jadi saat pengembangan lokal status transaksi juga dicek langsung pada halaman hasil pembayaran.
+   - Daftarkan URL notifikasi/webhook Midtrans ke `http(s)://<host>/amp-store/bin/notifikasi_midtrans.php`. Webhook tidak bisa menjangkau `localhost`, jadi saat pengembangan lokal status transaksi juga dicek langsung pada halaman hasil pembayaran.
 
 7. **Buka website di browser:**
 
    ```
-   http://localhost/updateui/
+   http://localhost/amp-store/
    ```
 
-   (sesuaikan `updateui` dengan nama folder project). Daftar akun pelanggan baru melalui halaman Register, atau login dengan akun admin yang dibuat pada langkah 5 untuk mengisi stok di menu admin.
+   (sesuaikan `amp-store` dengan nama folder project). Daftar akun pelanggan baru melalui halaman Register, atau login dengan akun admin yang dibuat pada langkah 5 untuk mengisi stok di menu admin.
 
 ### Struktur Folder (ringkas)
 
 ```
-updateui/
+amp-store/
 ├── index.php            Halaman utama (tamu)
 ├── login.php, register.php, reset.php, google-callback.php
 ├── item/                Katalog publik per game (mlbb, freefire, efootball)
@@ -300,7 +300,6 @@ updateui/
 ├── composer.json / package.json
 └── vendor/, node_modules/   (hasil `composer install` / `npm install`)
 ```
-
 
 ## Screenshot Tampilan Website
 
